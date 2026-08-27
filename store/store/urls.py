@@ -15,9 +15,12 @@ Including another URLconf
     2. Add a URL to urlpatterns:  path('blog/', include('blog.urls'))
 """
 from django.contrib import admin
-from django.urls import path
-from .view import hello_world
+from django.urls import path, re_path
+from .view import *
 
 urlpatterns = [
-    path('', hello_world),
+    path('', main_page),
+    path('product/<int:id>/<str:color>/', product),
+
+    re_path(r'^category/(?P<lang>[a-zA-Z]{2})/$', category),
 ]
