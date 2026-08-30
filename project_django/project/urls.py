@@ -20,6 +20,6 @@ from .view import *
 
 urlpatterns = [
     path('', main_page),
-    path('catalog', catalog_page),
+    path('post', post_page),
     path('about', about_page),
 ]

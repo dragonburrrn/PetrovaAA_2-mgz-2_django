@@ -1,22 +1,19 @@
 from django.http import HttpResponse
 from django.shortcuts import render
 
-MENU = {"главная":"/", "каталог":"/catalog", "о компании":"/about"}
-
+MENU = {"главная": "/", "о блоге": "/about", "страница поста": "/post"}
 
 def main_page(request):
     title = "Главная страница"
-    data = {"menu":MENU, "title":title}
+    data = {"menu": MENU, "title": title}
     return render(request, "./index.html", context=data)
 
-
-def catalog_page(request):
-    title = "Каталог"
-    data = {"menu":MENU, "title":title}
-    return render(request, "./catalog.html", context=data)
-
-
 def about_page(request):
-    title = "О компании"
-    data = {"menu":MENU, "title":title}
+    title = "О блоге"
+    data = {"menu": MENU, "title": title}
     return render(request, "./about.html", context=data)
+
+def post_page(request):
+    title = "Страница поста"
+    data = {"menu": MENU, "title": title}
+    return render(request, "./post.html", context=data)
