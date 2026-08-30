@@ -1,5 +1,5 @@
 """
-URL configuration for store project.
+URL configuration for project project.
 
 The `urlpatterns` list routes URLs to views. For more information please see:
     https://docs.djangoproject.com/en/6.1/topics/http/urls/
@@ -20,7 +20,6 @@ from .view import *
 
 urlpatterns = [
     path('', main_page),
-    path('product/<int:id>/<str:color>/', product),
-
-    re_path(r'^category/(?P<lang>[a-zA-Z]{2})/$', category),
+    path('catalog', catalog_page),
+    path('about', about_page),
 ]
