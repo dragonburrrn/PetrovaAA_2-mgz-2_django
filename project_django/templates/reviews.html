@@ -1,0 +1,58 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<h2>📖 Книга отзывов</h2>
+
+<div style="background: #f9fbf9; border: 1px solid #d4e0d4; border-radius: 10px; padding: 25px; margin-bottom: 30px;">
+    <h3 style="color: #2d5e2d; margin-bottom: 5px;">Оставить отзыв</h3>
+    <p style="color: #666; font-size: 14px; margin-bottom: 20px;">Ваш отзыв будет опубликован после проверки администратором.</p>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <div style="margin-bottom: 18px;">
+            <label for="id_full_name" style="display: block; font-weight: bold; color: #2d5e2d; margin-bottom: 5px;">ФИО</label>
+            <input type="text" name="full_name" id="id_full_name" placeholder="Иванов Иван Иванович" required
+                   style="width: 100%; padding: 12px 14px; border: 2px solid #dce8dc; border-radius: 10px; font-size: 15px; font-family: inherit; background: #fcfdfc; box-sizing: border-box;">
+        </div>
+
+        <div style="margin-bottom: 18px;">
+            <label for="id_email" style="display: block; font-weight: bold; color: #2d5e2d; margin-bottom: 5px;">Email</label>
+            <input type="email" name="email" id="id_email" placeholder="ivan@example.com" required
+                   style="width: 100%; padding: 12px 14px; border: 2px solid #dce8dc; border-radius: 10px; font-size: 15px; font-family: inherit; background: #fcfdfc; box-sizing: border-box;">
+        </div>
+
+        <div style="margin-bottom: 18px;">
+            <label for="id_text" style="display: block; font-weight: bold; color: #2d5e2d; margin-bottom: 5px;">Текст отзыва</label>
+            <textarea name="text" id="id_text" rows="5" placeholder="Напишите ваш отзыв..." required
+                      style="width: 100%; padding: 12px 14px; border: 2px solid #dce8dc; border-radius: 10px; font-size: 15px; font-family: inherit; background: #fcfdfc; box-sizing: border-box; resize: vertical; min-height: 120px;"></textarea>
+        </div>
+
+        <button type="submit" style="background: linear-gradient(145deg, #2d7a2d, #3d8f3d); color: white; border: none; padding: 14px 40px; border-radius: 10px; font-size: 17px; font-weight: 600; cursor: pointer; transition: all 0.3s ease; box-shadow: 0 4px 12px rgba(45, 94, 45, 0.25);">Отправить отзыв</button>
+    </form>
+</div>
+
+<!-- Блок со списком отзывов -->
+<div style="margin-top: 10px;">
+    <h3 style="color: #2d5e2d; font-size: 20px; margin-bottom: 18px; border-bottom: 2px solid #e0ebe0; padding-bottom: 10px;">Отзывы наших читателей</h3>
+
+    {% if reviews %}
+        {% for review in reviews %}
+            <div style="background: #f9fbf9; border-left: 4px solid #4a8c4a; padding: 18px 22px; margin-bottom: 15px; border-radius: 8px;">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+                    <strong style="color: #2d5e2d; font-size: 16px;">{{ review.full_name }}</strong>
+                    <span style="color: #888; font-size: 14px;">{{ review.created_at|date:"d.m.Y" }}</span>
+                </div>
+                <div style="color: #333; line-height: 1.7;">
+                    {{ review.text|linebreaks }}
+                </div>
+            </div>
+        {% endfor %}
+    {% else %}
+        <div style="text-align: center; padding: 40px 20px; color: #888; font-size: 16px; background: #f8faf8; border-radius: 12px; border: 2px dashed #dce8dc;">
+            <p>Пока нет отзывов. Станьте первым, кто оставит отзыв! 🌟</p>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

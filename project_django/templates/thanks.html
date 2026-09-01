@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="thanks-container">
+    <h2>Спасибо за ваш отзыв! 🙏</h2>
+
+    <div class="thanks-content">
+        <div class="thanks-icon">
+            🎉
+        </div>
+        <p>Ваш отзыв был успешно отправлен на модерацию.</p>
+        <p>Он появится на сайте после проверки администратором.</p>
+        <p class="thanks-hint">Обычно это занимает не более 24 часов.</p>
+
+        <div class="thanks-actions">
+            <a href="/reviews" class="btn-back">Вернуться к отзывам</a>
+            <a href="/" class="btn-home">На главную</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

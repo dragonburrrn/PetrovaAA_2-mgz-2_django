@@ -1,7 +1,12 @@
 from django.http import HttpResponse
 from django.shortcuts import render
 
-MENU = {"главная": "/", "о блоге": "/about", "страница поста": "/post"}
+MENU = {
+    "главная": "/",
+    "о блоге": "/about",
+    "страница поста": "/post",
+    "отзывы": "/reviews",
+}
 
 def main_page(request):
     title = "Мир животных"
